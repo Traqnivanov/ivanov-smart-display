@@ -7,14 +7,14 @@
 <title>Ivanov Smart Display</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#080d15;color:#f1f5fa;font-family:Arial,sans-serif}body{overflow:hidden}main{height:100%;padding:3vh 4vw 2vh;display:flex;flex-direction:column;justify-content:space-between}header,footer{display:flex;justify-content:space-between;align-items:center;color:#91a4bc;font-size:2.7vh;line-height:1.2}#family{letter-spacing:.04em}#clock{font-size:35vh;line-height:.98;font-weight:600;letter-spacing:-.055em;font-variant-numeric:tabular-nums;text-align:center;white-space:nowrap}#date{text-align:center;font-size:5.7vh;color:#c4d2e2;margin-top:1.8vh}.weather{display:flex;align-items:center;justify-content:center;border-top:1px solid #263549;padding:2vh 0 1vh}.weather>div+div{margin-left:4vw}#temperature{font-size:20vh;font-weight:600;line-height:1;letter-spacing:-.05em;white-space:nowrap}#condition{font-size:5vh;line-height:1.15}#feels{font-size:5.6vh;line-height:1.3;color:#b9c9de;margin-top:1vh}footer{font-size:2.5vh}footer a{color:inherit;text-decoration:none}.warning{color:#ffc275}#location{white-space:nowrap}@media(orientation:portrait){main{padding:4vh 5vw}header{font-size:2.2vh}#clock{font-size:23vw}#date{font-size:4vh}.weather{flex-direction:column;text-align:center}.weather>div+div{margin:2vh 0 0}#temperature{font-size:15vh}#condition,#feels{font-size:3.5vh}footer{font-size:1.8vh}}
-</style>
+#credits{position:relative;text-align:right}#credits summary{cursor:pointer;list-style:none}#credits summary::-webkit-details-marker{display:none}#creditbox{position:absolute;bottom:4vh;right:0;width:65vw;max-width:560px;background:#172333;border:1px solid #53667c;padding:2vh 2vw;border-radius:8px;line-height:1.5;text-align:left;color:#f1f5fa}#creditbox a{text-decoration:underline}</style>
 </head>
 <body>
 <main>
 <header><span id="family">Нашият дом</span><span id="location">Лом, България</span></header>
 <section><div id="clock">--:--</div><div id="date">—</div></section>
 <section class="weather"><div id="temperature">—°</div><div><div id="condition">Зареждане на прогнозата…</div><div id="feels">Усеща се като —°</div></div></section>
-<footer><span id="status" role="status">Свързване…</span><a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo · v0.1.0</a></footer>
+<footer><span id="status" role="status">Свързване…</span><details id="credits"><summary aria-label="Информация за метеорологичните данни">ⓘ</summary><div id="creditbox">Метеорологични данни: <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a><br>Температурите са закръглени. v0.1.1</div></details></footer>
 </main>
 <script>
 (function(){
