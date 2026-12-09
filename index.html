@@ -6,20 +6,54 @@
 <meta name="referrer" content="no-referrer">
 <title>Ivanov Smart Display</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#080d15;color:#f1f5fa;font-family:Arial,sans-serif}body{overflow:hidden}main{height:100%;padding:3vh 4vw 2vh;display:flex;flex-direction:column;justify-content:space-between}header,footer{display:flex;justify-content:space-between;align-items:center;color:#91a4bc;font-size:2.7vh;line-height:1.2}#family{letter-spacing:.04em}#clock{font-size:35vh;line-height:.98;font-weight:600;letter-spacing:-.055em;font-variant-numeric:tabular-nums;text-align:center;white-space:nowrap}#date{text-align:center;font-size:5.7vh;color:#c4d2e2;margin-top:1.8vh}.weather{display:flex;align-items:center;justify-content:center;border-top:1px solid #263549;padding:2vh 0 1vh}.weather>div+div{margin-left:4vw}#temperature{font-size:20vh;font-weight:600;line-height:1;letter-spacing:-.05em;white-space:nowrap}#condition{font-size:5vh;line-height:1.15}#feels{font-size:5.6vh;line-height:1.3;color:#b9c9de;margin-top:1vh}footer{font-size:2.5vh}footer a{color:inherit;text-decoration:none}.warning{color:#ffc275}#location{white-space:nowrap}@media(orientation:portrait){main{padding:4vh 5vw}header{font-size:2.2vh}#clock{font-size:23vw}#date{font-size:4vh}.weather{flex-direction:column;text-align:center}.weather>div+div{margin:2vh 0 0}#temperature{font-size:15vh}#condition,#feels{font-size:3.5vh}footer{font-size:1.8vh}}
-#credits{position:relative;text-align:right}#credits summary{cursor:pointer;list-style:none}#credits summary::-webkit-details-marker{display:none}#creditbox{position:absolute;bottom:4vh;right:0;width:65vw;max-width:560px;background:#172333;border:1px solid #53667c;padding:2vh 2vw;border-radius:8px;line-height:1.5;text-align:left;color:#f1f5fa}#creditbox a{text-decoration:underline}</style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;background:#080d15;color:#f1f5fa;font-family:Arial,sans-serif}
+body{overflow:hidden}
+main{height:100%;padding:3vh 4vw 2vh;display:flex;flex-direction:column;justify-content:space-between}
+header,footer{display:flex;justify-content:space-between;align-items:center;color:#91a4bc;line-height:1.2}
+header{font-size:3.6vh}
+#family{letter-spacing:.025em;font-weight:500;max-width:44%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#location{white-space:nowrap}
+#clock{font-size:49vh;line-height:.91;font-weight:600;letter-spacing:-.055em;font-variant-numeric:tabular-nums;text-align:center;white-space:nowrap}
+#date{text-align:center;font-size:6.4vh;color:#c4d2e2;margin-top:1.4vh}
+.weather{border-top:1px solid #263549;padding:1.4vh 0 .4vh;text-align:center}
+.readings{display:flex;align-items:center;justify-content:center}
+.reading{width:50%;min-width:0}
+.reading+.reading{border-left:1px solid #263549}
+.reading-label{font-size:3.8vh;color:#b9c9de;line-height:1.15}
+.degree{font-size:18vh;font-weight:600;line-height:1;letter-spacing:-.045em;white-space:nowrap;margin-top:.3vh}
+.degree.cold{color:#8bbfff}
+.condition-row{display:flex;align-items:center;justify-content:center;margin-top:1vh;color:#c4d2e2;font-size:4vh;line-height:1.1}
+#weather-icon{width:5.7vh;height:5.7vh;margin-right:1.3vw;color:#f0c879;flex:none}
+footer{font-size:2.5vh}
+footer a{color:inherit;text-decoration:none}
+.warning{color:#ffc275}
+#credits{position:relative;text-align:right}
+#credits summary{cursor:pointer;list-style:none;padding:.2em .35em}
+#credits summary::-webkit-details-marker{display:none}
+#creditbox{position:absolute;bottom:4vh;right:0;width:65vw;max-width:560px;background:#172333;border:1px solid #53667c;padding:2vh 2vw;border-radius:8px;line-height:1.5;text-align:left;color:#f1f5fa}
+#creditbox a{text-decoration:underline}
+body.night{background:#05080e;color:#a8b7c9}
+body.night #date,body.night .reading-label,body.night .condition-row{color:#8594a8}
+body.night header,body.night footer{color:#738399}
+body.night .degree.cold{color:#78a4d5}
+body.night #weather-icon{color:#ad986d}
+body.night .warning{color:#ffc275}
+@media(min-aspect-ratio:1/1) and (max-aspect-ratio:4/3){#clock{font-size:34vw}}
+@media(orientation:portrait){main{padding:4vh 5vw}header{font-size:2.4vh}#clock{font-size:26vw}#date{font-size:4.2vh}.weather{padding:2vh 0}.reading-label{font-size:3.2vw}.degree{font-size:15vw}.condition-row{font-size:4.6vw;margin-top:2vh}#weather-icon{width:8vw;height:8vw}footer{font-size:1.8vh}}
+</style>
 </head>
 <body>
 <main>
-<header><span id="family">Нашият дом</span><span id="location">Лом, България</span></header>
+<header><span id="family">Нашият дом</span><span id="location">Лом</span></header>
 <section><div id="clock">--:--</div><div id="date">—</div></section>
-<section class="weather"><div id="temperature">—°</div><div><div id="condition">Зареждане на прогнозата…</div><div id="feels">Усеща се като —°</div></div></section>
-<footer><span id="status" role="status">Свързване…</span><details id="credits"><summary aria-label="Информация за метеорологичните данни">ⓘ</summary><div id="creditbox">Метеорологични данни: <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a><br>Температурите са закръглени. v0.1.1</div></details></footer>
+<section class="weather"><div class="readings"><div class="reading"><div class="reading-label">Външна температура</div><div id="temperature" class="degree">—°</div></div><div class="reading"><div class="reading-label">Усеща се като</div><div id="feels" class="degree">—°</div></div></div><div class="condition-row"><svg id="weather-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><span id="condition">Зареждане на прогнозата…</span></div></section>
+<footer><span id="status" role="status">Свързване…</span><details id="credits"><summary aria-label="Информация за метеорологичните данни">ⓘ</summary><div id="creditbox">Метеорологични данни: <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a><br>Температурите са закръглени. v0.2.0</div></details></footer>
 </main>
 <script>
 (function(){
 'use strict';
-var URL='https://api.open-meteo.com/v1/forecast?latitude=43.82&longitude=23.24&current=temperature_2m,apparent_temperature,weather_code&temperature_unit=celsius&timezone=Europe%2FSofia';
+var URL='https://api.open-meteo.com/v1/forecast?latitude=43.82&longitude=23.24&current=temperature_2m,apparent_temperature,weather_code,is_day&temperature_unit=celsius&timezone=Europe%2FSofia';
 var CACHE='ivanov-smart-display-lom-v1', NORMAL=900000, RETRY=60000, STALE=2700000;
 var last=null,busy=false,next=0,timer=null,fail=false;
 var days=['неделя','понеделник','вторник','сряда','четвъртък','петък','събота'];
@@ -31,15 +65,30 @@ var fmt=null;
 try {fmt=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Sofia',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false});if(!fmt.formatToParts)fmt=null;}catch(e){}
 function parts(t){var d=new Date(t),p={},a,i;if(fmt){a=fmt.formatToParts(d);for(i=0;i<a.length;i++)p[a[i].type]=a[i].value;return {h:p.hour==='24'?'00':p.hour,m:p.minute,day:+p.day,month:+p.month,weekday:new Date(Date.UTC(+p.year,+p.month-1,+p.day)).getUTCDay()};}return {h:pad(d.getHours()),m:pad(d.getMinutes()),day:d.getDate(),month:d.getMonth()+1,weekday:d.getDay()};}
 function time(t){var p=parts(t);return p.h+':'+p.m}
-function clock(){var p=parts(Date.now());put('clock',p.h+':'+p.m);put('date',days[p.weekday]+', '+p.day+' '+months[p.month-1]);status();}
+function clock(){var p=parts(Date.now());put('clock',p.h+':'+p.m);var d=days[p.weekday];put('date',d.charAt(0).toUpperCase()+d.slice(1)+', '+p.day+' '+months[p.month-1]);var cls=(+p.h>=22||+p.h<7)?'night':'';if(document.body.className!==cls)document.body.className=cls;status();}
 function label(c){if(c===0)return 'Ясно';if(c===1)return 'Предимно ясно';if(c===2)return 'Променлива облачност';if(c===3)return 'Облачно';if(c===45||c===48)return 'Мъгла';if(c>=51&&c<=57)return 'Ръмеж';if(c>=61&&c<=67)return 'Дъжд';if(c>=71&&c<=77)return 'Сняг';if(c>=80&&c<=82)return 'Превалявания';if(c===85||c===86)return 'Снежни превалявания';if(c>=95&&c<=99)return 'Гръмотевична буря';return 'Няма описание';}
 function finite(n){return typeof n==='number'&&isFinite(n)}
 function valid(d){return d&&finite(d.temp)&&finite(d.feels)&&finite(d.code)&&finite(d.at)&&d.at>0&&d.at<=Date.now()+60000;}
 function deg(n){var r=Math.round(n);return (r<0?'−'+Math.abs(r):String(r))+'°';}
-function render(){if(!last)return;put('temperature',deg(last.temp)+'C');put('feels','Усеща се като '+deg(last.feels)+'C');put('condition',label(last.code));status();}
+function icon(c,day){
+var sun='<circle cx="16" cy="16" r="6"/><path d="M16 2v4m0 20v4M2 16h4m20 0h4M6 6l3 3m14 14 3 3M6 26l3-3M23 9l3-3"/>';
+var moon='<path d="M25 21A12 12 0 0 1 11 5a12 12 0 1 0 14 16Z"/>';
+var cloud='<path d="M7 23a6 6 0 1 1 0-12 9 9 0 0 1 17-1 6.5 6.5 0 0 1 1 13Z"/>';
+var part=(day===0?'<path d="M17 3a9 9 0 0 1-10 8 8 8 0 0 0 12-6"/>':'<circle cx="12" cy="10" r="5"/><path d="M12 1v2M3 10H1M5 3l2 2m12-2-2 2"/>')+'<path d="M8 25a5 5 0 1 1 1-10 8 8 0 0 1 14 0 5 5 0 1 1 1 10Z"/>';
+if(c===0)return day===0?moon:sun;
+if(c===1||c===2)return part;
+if(c===3)return cloud;
+if(c===45||c===48)return '<path d="M4 10h24M2 16h28M5 22h22"/>';
+var small='<path d="M7 19a5 5 0 1 1 0-10 8 8 0 0 1 15-1 5.5 5.5 0 1 1 2 11Z"/>';
+if(c>=95)return small+'<path d="M17 20l-5 5h5l-3 6"/>';
+if((c>=71&&c<=77)||c===85||c===86)return small+'<path d="M9 23v6m-3-3h6m12-3v6m-3-3h6"/>';
+if((c>=51&&c<=67)||(c>=80&&c<=82))return small+'<path d="M9 23l-2 4m9-4-2 4m9-4-2 4"/>';
+return cloud;
+}
+function render(){if(!last)return;put('temperature',deg(last.temp)+'C');put('feels',deg(last.feels)+'C');el('temperature').className='degree'+(Math.round(last.temp)<0?' cold':'');el('feels').className='degree'+(Math.round(last.feels)<0?' cold':'');put('condition',label(last.code));var i=el('weather-icon'),markup=icon(last.code,last.day);if(i.getAttribute('data-code')!==String(last.code)+':'+String(last.day)){i.innerHTML=markup;i.setAttribute('data-code',String(last.code)+':'+String(last.day));}status();}
 function status(){var s=el('status');if(!last){s.className='warning';put('status',fail?'Няма метеоданни · повторен опит':'Свързване…');return;}var old=Date.now()-last.at>STALE;s.className=(old||fail)?'warning':'';put('status',(old?'Остарели данни · ':fail?'Няма връзка · ':'Обновено ')+time(last.at)+(old||fail?' (последно)':''));}
 function schedule(delay){next=Date.now()+delay;clearTimeout(timer);timer=setTimeout(load,delay);}
-function load(){if(busy)return;busy=true;var x=new XMLHttpRequest(),finished=false;function finish(ok){if(finished)return;finished=true;busy=false;fail=!ok;status();schedule(ok?NORMAL:RETRY);}try{x.open('GET',URL,true);x.timeout=15000;x.onload=function(){try{if(x.status!==200)throw Error('HTTP');var c=JSON.parse(x.responseText).current;if(!c||!finite(c.temperature_2m)||!finite(c.apparent_temperature)||!finite(c.weather_code))throw Error('data');var d={temp:c.temperature_2m,feels:c.apparent_temperature,code:c.weather_code,at:Date.now()};last=d;try{localStorage.setItem(CACHE,JSON.stringify(d));}catch(e){}render();finish(true);}catch(e){finish(false);}};x.onerror=x.ontimeout=x.onabort=function(){finish(false);};x.send();}catch(e){finish(false);}}
+function load(){if(busy)return;busy=true;var x=new XMLHttpRequest(),finished=false;function finish(ok){if(finished)return;finished=true;busy=false;fail=!ok;status();schedule(ok?NORMAL:RETRY);}try{x.open('GET',URL,true);x.timeout=15000;x.onload=function(){try{if(x.status!==200)throw Error('HTTP');var c=JSON.parse(x.responseText).current;if(!c||!finite(c.temperature_2m)||!finite(c.apparent_temperature)||!finite(c.weather_code))throw Error('data');var d={temp:c.temperature_2m,feels:c.apparent_temperature,code:c.weather_code,day:c.is_day===0?0:c.is_day===1?1:null,at:Date.now()};last=d;try{localStorage.setItem(CACHE,JSON.stringify(d));}catch(e){}render();finish(true);}catch(e){finish(false);}};x.onerror=x.ontimeout=x.onabort=function(){finish(false);};x.send();}catch(e){finish(false);}}
 function wake(){clock();if(!document.hidden&&!busy&&Date.now()>=next)load();}
 // The optional family name is stored in the URL fragment, not sent to the weather service or web server.
 try{var raw=location.hash.slice(1);if(raw){var name=decodeURIComponent(raw);if(name.length<=60)put('family',name);}}catch(e){}
