@@ -1,5 +1,11 @@
 # История
 
+## v0.2.0 — 2026-12-09
+- Часовникът в хоризонтален режим е увеличен от 35vh на 49vh (+40%); увеличени дата и надпис.
+- Отделни едри стойности за температура и усещане, отрицателните показани стойности в синьо.
+- SVG икона за условията, ден/нощ от API; нощна цветова тема 22:00–07:00.
+- Запазени интервали, кеш, обработка на грешки и настройка на семейния надпис.
+
 ## v0.1.1 — 2026-12-09
 - Moved weather credits and license into a compact information disclosure; weather and clock logic unchanged.
 - Family label remains configurable through the URL fragment (not included in public source).
